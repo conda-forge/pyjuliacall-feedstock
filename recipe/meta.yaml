@@ -14,6 +14,7 @@ build:
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
+  string: py{{ python_min | replace('.', '') }}h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}
 
 requirements:
   host:
@@ -22,7 +23,7 @@ requirements:
     - pip
   run:
     - python >={{ python_min }}
-    - libpython
+    - {{ libpython_dep }}
     - pyjuliapkg >=0.1.27,<0.2.dev0
 
 test:

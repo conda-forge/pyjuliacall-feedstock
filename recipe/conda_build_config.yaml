@@ -1,0 +1,12 @@
+# PythonCall loads Python's shared library. Before 3.15, conda-forge's python bundles it or
+# pins the matching libpython. From 3.15 on, python does not depend on libpython, but libpython
+# pins the matching python. Older libpython has no such pin, so the lower bound is required.
+python_min:
+  - "3.11"
+  - "3.15"
+libpython_dep:
+  - python <3.15
+  - libpython >=3.15
+zip_keys:
+  - - python_min
+    - libpython_dep
