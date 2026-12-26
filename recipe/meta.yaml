@@ -1,6 +1,6 @@
 {% set name = "pyjuliacall" %}
 {% set pypi_name = "juliacall" %}
-{% set version = "0.9.37" %}
+{% set version = "0.9.38" %}
 
 package:
   name: {{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ pypi_name[0] }}/{{ pypi_name }}/juliacall-{{ version }}.tar.gz
-  sha256: 246db2ec648cd50dcd446d02323e0b187949a2ab50e06e32fe6db1a4323eba75
+  sha256: 0bfaf152510e8d60681e214adf06e054f11627c40c445476bb3128c75c823b3d
 
 build:
   noarch: python

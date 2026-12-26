@@ -1,11 +1,12 @@
-# PythonCall loads Python's shared library, which conda-forge ships separately as
-# libpython from 3.15 on. libpython only exists for 3.11+, so 3.10 gets its own build.
+# PythonCall loads Python's shared library. Before 3.15, conda-forge's python bundles it or
+# pins the matching libpython. From 3.15 on, python does not depend on libpython, but libpython
+# pins the matching python. Older libpython has no such pin, so the lower bound is required.
 python_min:
-  - "3.10"
   - "3.11"
+  - "3.15"
 libpython_dep:
-  - python <3.11
-  - libpython
+  - python <3.15
+  - libpython >=3.15
 zip_keys:
   - - python_min
     - libpython_dep
